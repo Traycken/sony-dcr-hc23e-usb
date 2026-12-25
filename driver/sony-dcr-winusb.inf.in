@@ -1,0 +1,34 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=USBDevice
+ClassGUID={88BAE032-5A81-49f0-BC3D-A4FF138216D6}
+Provider=%ManufacturerName%
+DriverVer=09/13/2026,0.1.0.0
+CatalogFile=sony-dcr-winusb.cat
+PnpLockdown=1
+
+[Manufacturer]
+%ManufacturerName%=SonyDcr,NTamd64
+
+[SonyDcr.NTamd64]
+; Target only the proprietary video interface. MI_01 is standard USB Audio and
+; must remain attached to the Microsoft usbaudio driver.
+%DeviceName%=USB_Install,USB\VID_054C&PID_@PID@&MI_@INTERFACE@
+
+[USB_Install]
+Include=winusb.inf
+Needs=WINUSB.NT
+
+[USB_Install.Services]
+Include=winusb.inf
+Needs=WINUSB.NT.Services
+
+[USB_Install.HW]
+AddReg=Device_AddReg
+
+[Device_AddReg]
+HKR,,DeviceInterfaceGUIDs,0x10000,"{CDB3B5AD-293B-4C78-9C41-7D223AA6C675}"
+
+[Strings]
+ManufacturerName="Sony DCR community research"
+DeviceName="Sony DCR-HC23E USB Streaming (WinUSB)"

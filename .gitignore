@@ -1,0 +1,27 @@
+/build*/
+/.vs/
+/out/
+*.raw
+*.etl
+*.pcap
+*.pcapng
+enregistrements/
+enregistrements/boost-final-2026-09-14_00-04-21.mp4
+enregistrements/boost-final-2026-09-14_00-04-21.wav
+
+# C & C++ / CMake
+build/
+bin/
+obj/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+CMakeCache.txt
+CMakeFiles/
+Makefile
+
+# Python
+__pycache__/
